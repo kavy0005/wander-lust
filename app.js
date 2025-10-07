@@ -1,0 +1,10 @@
+const express=require("express")
+const app=express()
+const mongoose=require("mongoose")
+app.listen(8080,()=>{
+    console.log("server is listening")
+})
+
+app.get("/",(req,res)=>{
+    res.send("iam listening")
+})
