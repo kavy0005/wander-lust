@@ -1,9 +1,8 @@
 const mongoose = require("mongoose");
 
-// ✅ Capital "S" — Mongoose uses Schema (not schema)
+
 const Schema = mongoose.Schema;
 
-// ✅ Define your schema properly
 const listSchema = new Schema({
   title: {
     type: String,
@@ -14,12 +13,16 @@ const listSchema = new Schema({
     required: true
   },
   image: {
+  filename: {
     type: String,
-    set: (v) =>
-      v === ""
-        ? "https://i.pinimg.com/736x/4c/78/4f/4c784f33a7e20b7260407b9975b982d0.jpg"
-        : v
+    default: "listingimage"
   },
+  url: {
+    type: String,
+    default: "https://i.pinimg.com/736x/4c/78/4f/4c784f33a7e20b7260407b9975b982d0.jpg"
+  }
+}
+,
   price: {
     type: Number
   },
