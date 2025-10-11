@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>wanderlust</title>
+</head>
+<body>
+  <h1>Edit Your Listing</h1>
+  <form action="/listing/<%= listing._id %>?_method=PUT" method="POST">
+    <input type="text" name="listing[title]" value="<%= listing.title %>" placeholder="Title">
+    <br>
+
+    <textarea name="listing[description]" placeholder="Description"><%= listing.description %></textarea>
+    <br>
+
+    <input type="text" name="listing[image]" value="<%= listing.image %>" placeholder="Image URL">
+    <br>
+
+    <input type="number" name="listing[price]" value="<%= listing.price %>" placeholder="Price">
+    <br>
+
+    <input type="text" name="listing[location]" value="<%= listing.location %>" placeholder="Location">
+    <br>
+
+    <input type="text" name="listing[country]" value="<%= listing.country %>" placeholder="Country">
+    <br>
+
+    <button>Submit</button>
+  </form>
+</body>
+</html>
