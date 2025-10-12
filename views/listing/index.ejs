@@ -1,22 +1,17 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wanderlust</title>
-</head>
-<body>
-    <h3>ALL listing</h3>
-       <form method="get" action="/listing/NEW">
-        <button>Create New listing</button>
-    </form>
+<% layout("/layout/boilerplate") -%>
 
-    <%for(listing of allisting){%>
+<body>
+  <h3>All Listings</h3>
+
+  <form method="get" action="/listing/NEW">
+    <button>Create New Listing</button>
+  </form>
+
+  <% for (let listing of allisting) { %>
     <ul>
-       <a method="get" href="/listing/<%= listing._id%>">
-        <li><%=listing.title%></li> </a>
+      <a href="/listing/<%= listing._id %>">
+        <li><%= listing.title %></li>
+      </a>
     </ul>
-     
-<%}%>
+  <% } %>
 </body>
-</html>

@@ -4,12 +4,15 @@ const Listing = require("./models/listing");
 const path = require("path");
 const method=require("method-override")
 const app = express();
+const ejsmate=require("ejs-mate")
 
 // Fixed typo: view-engine → view engine
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 app.use(express.urlencoded({extended:true}))
 app.use(method("_method"))
+app.engine("ejs",ejsmate)
+app.use(express.static(path.join(__dirname,"/public")))
 
 main().catch((err) => console.log(err));
 
