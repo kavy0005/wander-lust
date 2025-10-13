@@ -3,8 +3,14 @@ body {
   font-optical-sizing: auto;
   font-weight: 400;   /* You can choose 300, 400, 500, 600, 700 */
   font-style: normal !important;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
 }
 
+.container{
+    flex: 1;
+}
 
  .navbar{
     height: 5rem;
@@ -63,4 +69,12 @@ body {
 .card-img-overlay:hover{
     opacity: 0.2;
     background-color: white;
+}
+.heading{
+    margin-left: 13rem;
+}
+.btn{
+    background-color: #fe424d !important;
+    border: none !important;
+    color: white !important;
 }
